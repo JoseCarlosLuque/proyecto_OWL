@@ -1,40 +1,54 @@
-import { Component, mount, xml, whenReady, useState } from "@odoo/owl";
+import { Component, xml, useState, useChildSubEnv } from "@odoo/owl";
 import '../styles/dashboard.css'; 
+import { dashboardStore } from "../core/dashboard_store";
+import { KpiVentasCount } from "../components/Total_sales_widget"; // Importamos el widget
+import { KpiFacturacion } from "../components/Total_billing_widget"; // Importamos el widget de facturación
+import { KpiTicketMedio } from "./Average_ticket_widget";
+import { VentasDiaChart } from "./Daily_sales_widget";
+import { SalesByClientChart } from "./Sales_by_client_widget";
+import { TopProductsChart } from "./Top_products_widget";
 
 export class DashboardBusiness extends Component {
+
+    // Declaramos los compoentes hijos que vamos a usar en la plantilla
+    static components = { KpiVentasCount, KpiFacturacion, KpiTicketMedio, VentasDiaChart, SalesByClientChart, TopProductsChart };
+
     setup() {
-        this.state = useState({
-            ventas: 1250.50,
-            pedidos: 14
-        });
+        this.state = useState(dashboardStore);
+        useChildSubEnv({ dashboardStore: this.state });
     }
 }
 
 DashboardBusiness.template = xml`
+
     <div class="container py-4">
         <header class="pb-3 mb-4 border-bottom">
             <span class="fs-4 fw-bold" style="color: var(--odoo-purple)">🦉 Odoo Business Dashboard</span>
         </header>
-
-        <div class="row">
+        <div class="row g-3 mb-4">
             <div class="col-md-4">
-                <div class="card o_dashboard_card p-3 mb-3">
-                    <h6 class="text-uppercase text-muted small">Total Ventas</h6>
-                    <h2 class="fw-bold"><t t-esc="state.ventas"/> €</h2>
-                    <div class="text-success small">↑ 12% vs mes anterior</div>
-                </div>
+                <KpiVentasCount/>
             </div>
-
             <div class="col-md-4">
-                <div class="card o_dashboard_card p-3 mb-3">
-                    <h6 class="text-uppercase text-muted small">Pedidos Hoy</h6>
-                    <h2 class="fw-bold"><t t-esc="state.pedidos"/></h2>
-                    <button class="btn btn-sm btn-odoo mt-2" t-on-click="() => state.pedidos++">
-                        Simular Pedido
-                    </button>
-                </div>
+                <KpiFacturacion/>
+            </div>
+            <div class="col-md-4">
+                <KpiTicketMedio/>
             </div>
         </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <VentasDiaChart/>
+            </div>
+            <div class="col-md-4">
+                <SalesByClientChart/>
+            </div>
+            <div class="col-md-4">
+                <TopProductsChart/>
+            </div>
+        </div>
+
 
         <div class="row mt-4">
             <div class="col-12 text-center text-muted">

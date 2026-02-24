@@ -1,4 +1,4 @@
-export const MOCK_DATA = {
+export const PEDIDOS_DATA = {
     pedidos: [
         { id: 1, name: "S0001", partner_id: [14, "Azure Interior"], amount_total: 1250.0, date_order: "2024-02-01 10:30:00", state: "sale" },
         { id: 2, name: "S0002", partner_id: [25, "Ready Mat"], amount_total: 450.25, date_order: "2024-02-05 11:00:00", state: "sale" },
