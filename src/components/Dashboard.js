@@ -1,7 +1,7 @@
 import { Component, mount, xml, whenReady, useState } from "@odoo/owl";
-import './app_style.css'; // ¡No olvides importar tu CSS!
+import '../styles/dashboard.css'; 
 
-class DashboardBusiness extends Component {
+export class DashboardBusiness extends Component {
     setup() {
         this.state = useState({
             ventas: 1250.50,
@@ -43,7 +43,3 @@ DashboardBusiness.template = xml`
         </div>
     </div>
 `;
-
-whenReady(() => {
-    mount(DashboardBusiness, document.getElementById("app"));
-});
